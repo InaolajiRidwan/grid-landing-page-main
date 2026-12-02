@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Bridge Collective | Grid Landing Page</title>
+
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+
+  <body class="min-h-screen bg-[#2854fd] text-white">
+    <!-- Header -->
+    <header
+      class="relative flex h-[9vh] min-h-[65px] bg-Blue-600 items-center justify-between border-b border-white/20 px-6 md:px-12"
+    >
+      <a href="#" class="flex items-center gap-1.5 text-sm font-medium">
+        <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+        Bridge Collective
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu-panel"
+        class="flex flex-col gap-1.5 p-2"
+      >
+        <img src="/assets/images/icon-menu.svg" alt="open" />
+      </button>
+
+      <button
+        id="close-toggle"
+        type="button"
+        aria-label="close menu"
+        aria-expanded="false"
+        class="hidden"
+      >
+        <img src="/assets/images/icon-close.svg" alt="close" />
+      </button>
+
+      <!-- Menu Panel -->
+      <div
+        id="menu-panel"
+        class="absolute right-0 top-full z-50 hidden h-[60vh] w-full bg-Blue-600 px-6 pt-10 text-center text-white md:h-[calc(100vh-72px)] md:w-[28vw] md:pr-9 md:text-right transition-all duration-300"
+      >
+        <nav class="flex flex-col gap-5 text-lg font-bold">
+          <a href="#about" class="hover:opacity-70">About</a>
+          <a href="#work" class="hover:opacity-70">Our Work</a>
+          <a href="#partners" class="hover:opacity-70">Partners</a>
+          <a href="#report" class="hover:opacity-70">Annual Report</a>
+          <a href="#donate" class="hover:opacity-70">Donate</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="grid min-h-[82vh] grid-cols-1 md:grid-cols-[45%_55%]">
+      <!-- Hero -->
+      <section
+        id="about"
+        class="flex flex-col justify-center px-6 py-16 md:px-12 md:py-0"
+      >
+        <h1
+          class="max-w-[500px] text-[42px] font-normal leading-[1.08] tracking-tight md:text-[48px] lg:text-[60px]"
+        >
+          A classroom<br class="hidden md:block" />
+          for every child.
+        </h1>
+
+        <p class="mt-10 max-w-[400px] text-base leading-7 text-white/80">
+          We fund the schools, train the teachers, and measure what works — so
+          every child we reach today becomes a graduate tomorrow.
+        </p>
+      </section>
+
+      <!-- Statistics -->
+      <section
+        id="work"
+        class="grid grid-cols-1 border-t border-white/20 sm:grid-cols-2 md:border-l md:border-t-0"
+      >
+        <!-- Stat 1 -->
+        <article
+          class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:p-8"
+        >
+          <div class="flex items-start justify-between">
+            <img src="/assets/images/icon-sparkle.svg" alt="sparkle" />
+
+            <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
+              2.4M
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-base font-medium">Students reached</h2>
+
+            <p class="mt-1 text-sm text-white/75">
+              Across 31 countries since 2011.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stat 2 -->
+        <article
+          class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-l md:p-8"
+        >
+          <div class="flex items-start justify-between">
+            <img src="/assets/images/icon-plus.svg" alt="plus" />
+
+            <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
+              1,284
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-base font-medium">Schools partnered</h2>
+
+            <p class="mt-1 text-sm text-white/75">
+              In 14 countries, from Kenya to Guatemala.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stat 3 -->
+        <article
+          class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-b-0 md:p-8"
+        >
+          <div class="flex items-start justify-between">
+            <img src="/assets/images/icon-arrow-right.svg" alt="arrow" />
+
+            <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
+              38K
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-base font-medium">Teachers trained</h2>
+
+            <p class="mt-1 text-sm text-white/75">
+              Equipped with modern tools and methodology.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stat 4 -->
+        <article
+          class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-l md:border-b-0 md:p-8"
+        >
+          <div class="flex items-start justify-between">
+            <img src="/assets/images/icon-trending-up.svg" alt="" />
+
+            <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
+              3.1×
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-base font-medium">Graduation lift</h2>
+
+            <p class="mt-1 text-sm text-white/75">
+              Partner schools outperform national averages 3x.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="flex min-h-[72px] flex-col items-start justify-between gap-3 border-t border-white/20 px-6 py-5 text-sm md:h-[9vh] md:flex-row md:items-center md:px-12 md:py-0"
+    >
+      <p>© 2026 Bridge Collective</p>
+
+      <p class="text-white/80">Registered charity 12345678</p>
+    </footer>
+
+    <script>
+      const menuToggle = document.querySelector("#menu-toggle");
+      const closeToggle = document.querySelector("#close-toggle");
+      const menuPanel = document.querySelector("#menu-panel");
+      const allLinks = document.querySelectorAll("#menu-panel nav a");
+
+      menuToggle.addEventListener("click", () => {
+        menuToggle.classList.add("hidden");
+        closeToggle.classList.remove("hidden");
+
+        menuPanel.classList.remove("hidden");
+        menuPanel.classList.remove("translate-x-full");
+        menuPanel.classList.add("translate-x-0");
+      });
+
+      closeToggle.addEventListener("click", () => {
+        closeToggle.classList.add("hidden");
+        menuToggle.classList.remove("hidden");
+
+        menuPanel.classList.remove("translate-x-0");
+        menuPanel.classList.add("translate-x-full");
+
+        setTimeout(() => {
+          menuPanel.classList.add("hidden");
+        }, 300);
+      });
+
+      allLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          allLinks.forEach((item) => {
+            item.classList.remove("border-b", "border-b-white", "p-4");
+          });
+
+          link.classList.add("border-b", "border-b-white", "p-4");
+        });
+      });
+    </script>
+  </body>
+</html>
