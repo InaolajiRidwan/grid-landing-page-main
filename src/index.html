@@ -7,12 +7,17 @@
     <title>Bridge Collective | Grid Landing Page</title>
 
     <link rel="stylesheet" href="./output.css" />
+    <link
+      rel="shortcut icon"
+      href="./assets/images/favicon-32x32.png"
+      type="image/x-icon"
+    />
   </head>
 
   <body class="min-h-screen bg-[#2854fd] text-white">
     <!-- Header -->
     <header
-      class="relative flex h-[9vh] min-h-[65px] bg-Blue-600 items-center justify-between border-b border-white/20 px-6 md:px-12"
+      class="relative flex h-[9vh] min-h-[65px] items-center justify-between border-b border-white/20 bg-[#2854fd] px-6 md:px-12"
     >
       <a href="#" class="flex items-center gap-1.5 text-sm font-medium">
         <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
@@ -27,23 +32,24 @@
         aria-controls="menu-panel"
         class="flex flex-col gap-1.5 p-2"
       >
-        <img src="/assets/images/icon-menu.svg" alt="open" />
+        <img src="./assets/images/icon-menu.svg" alt="" />
       </button>
 
       <button
         id="close-toggle"
         type="button"
-        aria-label="close menu"
-        aria-expanded="false"
-        class="hidden"
+        aria-label="Close menu"
+        aria-expanded="true"
+        aria-controls="menu-panel"
+        class="hidden p-2"
       >
-        <img src="/assets/images/icon-close.svg" alt="close" />
+        <img src="./assets/images/icon-close.svg" alt="" />
       </button>
 
       <!-- Menu Panel -->
       <div
         id="menu-panel"
-        class="absolute right-0 top-full z-50 hidden h-[60vh] w-full bg-Blue-600 px-6 pt-10 text-center text-white md:h-[calc(100vh-72px)] md:w-[28vw] md:pr-9 md:text-right transition-all duration-300"
+        class="absolute right-0 top-full z-50 hidden h-[60vh] w-full bg-[#2854fd] px-6 pt-10 text-center text-white transition-all duration-300 md:h-[calc(100vh-72px)] md:w-[28vw] md:pr-9 md:text-right"
       >
         <nav class="flex flex-col gap-5 text-lg font-bold">
           <a href="#about" class="hover:opacity-70">About</a>
@@ -85,7 +91,7 @@
           class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:p-8"
         >
           <div class="flex items-start justify-between">
-            <img src="/assets/images/icon-sparkle.svg" alt="sparkle" />
+            <img src="./assets/images/icon-sparkle.svg" alt="" />
 
             <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
               2.4M
@@ -106,7 +112,7 @@
           class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-l md:p-8"
         >
           <div class="flex items-start justify-between">
-            <img src="/assets/images/icon-plus.svg" alt="plus" />
+            <img src="./assets/images/icon-plus.svg" alt="" />
 
             <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
               1,284
@@ -127,7 +133,7 @@
           class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-b-0 md:p-8"
         >
           <div class="flex items-start justify-between">
-            <img src="/assets/images/icon-arrow-right.svg" alt="arrow" />
+            <img src="./assets/images/icon-arrow-right.svg" alt="" />
 
             <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
               38K
@@ -148,7 +154,7 @@
           class="flex min-h-[260px] flex-col justify-between border-b border-white/20 p-6 md:min-h-0 md:border-l md:border-b-0 md:p-8"
         >
           <div class="flex items-start justify-between">
-            <img src="/assets/images/icon-trending-up.svg" alt="" />
+            <img src="./assets/images/icon-trending-up.svg" alt="" />
 
             <span class="text-4xl font-normal md:text-4xl lg:text-[38px]">
               3.1×
@@ -175,32 +181,43 @@
       <p class="text-white/80">Registered charity 12345678</p>
     </footer>
 
+    <!-- JavaScript -->
     <script>
       const menuToggle = document.querySelector("#menu-toggle");
       const closeToggle = document.querySelector("#close-toggle");
       const menuPanel = document.querySelector("#menu-panel");
       const allLinks = document.querySelectorAll("#menu-panel nav a");
 
-      menuToggle.addEventListener("click", () => {
+      function openMenu() {
         menuToggle.classList.add("hidden");
         closeToggle.classList.remove("hidden");
 
         menuPanel.classList.remove("hidden");
         menuPanel.classList.remove("translate-x-full");
         menuPanel.classList.add("translate-x-0");
-      });
 
-      closeToggle.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "true");
+        closeToggle.setAttribute("aria-expanded", "true");
+      }
+
+      function closeMenu() {
         closeToggle.classList.add("hidden");
         menuToggle.classList.remove("hidden");
 
         menuPanel.classList.remove("translate-x-0");
         menuPanel.classList.add("translate-x-full");
 
+        menuToggle.setAttribute("aria-expanded", "false");
+        closeToggle.setAttribute("aria-expanded", "false");
+
         setTimeout(() => {
           menuPanel.classList.add("hidden");
         }, 300);
-      });
+      }
+
+      menuToggle.addEventListener("click", openMenu);
+
+      closeToggle.addEventListener("click", closeMenu);
 
       allLinks.forEach((link) => {
         link.addEventListener("click", () => {
@@ -209,6 +226,8 @@
           });
 
           link.classList.add("border-b", "border-b-white", "p-4");
+
+          closeMenu();
         });
       });
     </script>
